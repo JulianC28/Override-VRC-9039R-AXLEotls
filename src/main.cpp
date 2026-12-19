@@ -2,54 +2,31 @@
 #include "lemlib/api.hpp" // IWYU pragma: keep
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
-/*
-pros::Motor rightDrive1(-1);
-pros::Motor rightDrive2(-2);
-pros::Motor rightDrive3(-3);
+
+pros::Motor rightDrive1(1);
+pros::Motor rightDrive2(2);
+pros::Motor rightDrive3(3);
 pros::Motor leftDrive1(4);
 pros::Motor leftDrive2(5);
 pros::Motor leftDrive3(6);
 
-
-pros::MotorGroup rightDrive({1, 2, 3});
-pros::MotorGroup leftDrive({-4, -5, -6});
+pros::MotorGroup rightDrive({-1, -2, -3});
+pros::MotorGroup leftDrive({4, 5, 6});
 
 pros::Motor leftLift(7);
 pros::Motor rightLift(-8);
 
-pros::MotorGroup lift({7, -8}, pros::MotorGearset::red);
+pros::MotorGroup lift({7, -8}, pros::MotorGearset::green);
 
-pros::Motor intake(9);
-*/
-
-pros::Motor leftDrive1(-1);
-pros::Motor leftDrive2(-2);
-pros::Motor rightDrive1(3);
-pros::Motor rightDrive2(4);
-
-
-pros::MotorGroup leftDrive({-1, -2});
-pros::MotorGroup rightDrive({3, 4});
-
-pros::Motor leftLift(5);
-pros::Motor rightLift(-6);
-
-pros::MotorGroup lift({5, -6}, pros::MotorGearset::red);
-
-pros::Motor intake(9);
-
-pros::adi::DigitalOut clawOpen('A');
-pros::adi::DigitalOut clawTilt('B');
-
-pros::AIVision AISensor(20);
+pros::Motor claw(10);
 
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&leftDrive, // left motor group
 							  &rightDrive, // right motor group
-							  15, // 15 inch track width
-							  lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
-							  400, // drivetrain rpm is 480 rpm
+							  12.5, // 12.5 inch track width
+							  lemlib::Omniwheel::NEW_275, // using new 2.75" omnis
+							  450, // drivetrain rpm is 480 rpm
 							  2 // horizontal drift is 2
 );
 
@@ -147,31 +124,32 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-    rightDrive.move(40);
-    leftDrive.move(40);
+    /*
+    rightDrive.move(-40);
+    leftDrive.move(-40);
     lift.move(70);
     pros::delay(1000);
     lift.move(-40);
     rightDrive.move(0);
     leftDrive.move(0);
     pros::delay(500);
-    rightDrive.move(-60);
-    leftDrive.move(-60);
+    rightDrive.move(60);
+    leftDrive.move(60);
     pros::delay(800);
     rightDrive.move(0);
     leftDrive.move(0);
     pros::delay(500);
-    rightDrive.move(40);
-    leftDrive.move(40);
+    rightDrive.move(-40);
+    leftDrive.move(-40);
     pros::delay(1000);
     rightDrive.move(0);
     leftDrive.move(0);
     pros::delay(500);
-    rightDrive.move(-60);
-    leftDrive.move(-60);
+    rightDrive.move(60);
+    leftDrive.move(60);
     pros::delay(1000);
-    rightDrive.move(40);
-    leftDrive.move(40);
+    rightDrive.move(-40);
+    leftDrive.move(-40);
     pros::delay(800);
     rightDrive.move(0);
     leftDrive.move(0);
@@ -179,6 +157,9 @@ void autonomous() {
     rightDrive.move(-40);
     leftDrive.move(40);
     pros::delay(500);
+    rightDrive.move(0);
+    leftDrive.move(0);
+    */
 }
 
 /**
@@ -271,7 +252,7 @@ void opcontrol() {
 
 		int tankLeftY = controller.get_analog(ANALOG_LEFT_Y); // the left analog stick controls the left side of the drive train
         int tankRightY = controller.get_analog(ANALOG_RIGHT_Y); // the right analog stick controls the left side of the drive train        
-        chassis.tank(tankLeftY, tankRightY); // creates an arcade drive scheme
+        chassis.tank(tankRightY, tankLeftY); // creates an arcade drive scheme
 
         /*
         int liftLevelCounterMemory = liftLevelCounter;
@@ -307,20 +288,19 @@ void opcontrol() {
                     pros::delay(2);
                 }
             }
-        }   
         */
 
-        if(controller.get_digital(DIGITAL_Y)){
-            lift.move(80);
+        if(controller.get_digital(DIGITAL_R1)){
+            lift.move(85);
         }
-        else if(controller.get_digital(DIGITAL_B)){
-            lift.move(-20);
+        else if(controller.get_digital(DIGITAL_R2)){
+            lift.move(-60);
         }
         else{
             lift.move(0);
         }
 
-        if(controller.get_digital(DIGITAL_R1)){
+       /* if(controller.get_digital(DIGITAL_R1)){
             intake.move(127);
         }
         else if(controller.get_digital(DIGITAL_R2)){
@@ -329,19 +309,15 @@ void opcontrol() {
         else{
             intake.move(0);
         }
-
-        if(controller.get_digital(DIGITAL_DOWN)){
-            clawOpen.set_value(true);
+*/
+        if(controller.get_digital(DIGITAL_L1)){
+            claw.move(127);
         }
-        else if(controller.get_digital(DIGITAL_RIGHT)){
-            clawOpen.set_value(false);
+        else if(controller.get_digital(DIGITAL_L2)){
+            claw.move(-127);
         }
-
-        if(controller.get_digital(DIGITAL_UP)){
-            clawTilt.set_value(true);
-        }
-        else if(controller.get_digital(DIGITAL_LEFT)){
-            clawTilt.set_value(false);
+        else{
+            claw.move(0);
         }
 		
 		pros::delay(20);	// 20 ms delay to save resources

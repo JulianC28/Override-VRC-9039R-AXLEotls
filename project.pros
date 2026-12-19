@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "11-17 compp",
+    "project_name": "12-19 v2 comp",
     "target": "v5",
     "templates": {
       "LemLib": {
@@ -636,7 +636,7 @@
     },
     "upload_options": {
       "description": "comp",
-      "icon": "X",
+      "icon": "alien",
       "slot": 1
     },
     "use_early_access": false
