@@ -344,18 +344,18 @@ void opcontrol() {
         
         // set up drivetrain control
         if(driveControlSelection == 0){
-            int tankLeftY = controller.get_analog(ANALOG_LEFT_Y)/driveTrainConstant;
-            int tankRightY = controller.get_analog(ANALOG_RIGHT_Y)/driveTrainConstant;        
+            int tankLeftY = controller.get_analog(ANALOG_LEFT_Y)*driveTrainConstant;
+            int tankRightY = controller.get_analog(ANALOG_RIGHT_Y)*driveTrainConstant;        
             chassis.tank(tankRightY, tankLeftY);    // creates a tank drive scheme
         }
         else if(driveControlSelection == 1){
-            int arcadeLeftY = controller.get_analog(ANALOG_LEFT_Y)/driveTrainConstant;
-            int arcadeLeftX = controller.get_analog(ANALOG_LEFT_X)/driveTrainConstant;
+            int arcadeLeftY = controller.get_analog(ANALOG_LEFT_Y)*driveTrainConstant;
+            int arcadeLeftX = controller.get_analog(ANALOG_LEFT_X)*driveTrainConstant;
             chassis.arcade(arcadeLeftY, arcadeLeftX);   // creates a single stick arcade drive scheme
         }
         else if(driveControlSelection == 2){
-            int arcadeLeftY = controller.get_analog(ANALOG_LEFT_Y)/driveTrainConstant;
-            int arcadeRightX = controller.get_analog(ANALOG_RIGHT_X)/driveTrainConstant;
+            int arcadeLeftY = controller.get_analog(ANALOG_LEFT_Y)*driveTrainConstant;
+            int arcadeRightX = controller.get_analog(ANALOG_RIGHT_X)*driveTrainConstant;
             chassis.arcade(arcadeLeftY, arcadeRightX);  // creates a dual stick arcade drive scheme
         }
 
@@ -435,12 +435,15 @@ void opcontrol() {
         // basic claw control
         if(controller.get_digital(DIGITAL_L1)){
             clawSpinning.move(127);
+            clawActive = true;
         }
         else if(controller.get_digital(DIGITAL_L2)){
             clawSpinning.move(-127);
+            clawActive = true;
         }
         else{
             clawSpinning.move(0);
+            clawActive = false;
         }
 
 		pros::delay(20);	// 20 ms delay to save resources
